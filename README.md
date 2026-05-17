@@ -64,6 +64,23 @@ npm run dev:turbo
 
 Open `http://localhost:3000`.
 
+## Free Deployment on Vercel
+
+This project is ready for Vercel's free Hobby plan as a demo deployment.
+
+1. Push this folder to a GitHub repository.
+2. Open `https://vercel.com/new` and import the repository.
+3. Keep the detected framework as `Next.js`.
+4. Add this environment variable in Vercel Project Settings:
+
+```text
+EMS_SESSION_SECRET=use-a-long-random-secret-here
+```
+
+5. Deploy. Vercel will run `npm install` and `npm run build`.
+
+The deployed app uses `node:sqlite`, so `package.json` pins Node.js 22. On Vercel, the SQLite file is stored in `/tmp`; this is good for showing the project online for free, but the data can reset after a redeploy or cold start. For a real event with permanent registrations and scores, move the database to a hosted free-tier database such as Neon, Supabase, or Turso.
+
 ## Available Scripts
 
 ```bash

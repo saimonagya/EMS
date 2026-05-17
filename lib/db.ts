@@ -1,5 +1,6 @@
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { mkdirSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 
@@ -233,7 +234,10 @@ type EventRow = {
 };
 
 function databaseFilePath() {
-  const directory = path.join(process.cwd(), "data");
+  const directory =
+    process.env.EMS_SQLITE_DIR ??
+    (process.env.VERCEL ? tmpdir() : path.join(process.cwd(), "data"));
+
   mkdirSync(directory, { recursive: true });
   return path.join(directory, "ems.sqlite");
 }

@@ -41,6 +41,8 @@ function readRepeatedStringFields(formData: FormData, key: string) {
     .filter(Boolean);
 }
 
+const useSecureCookies = process.env.VERCEL === "1";
+
 export async function loginStudent(formData: FormData) {
   const registrationNumber = readField(formData, "registrationNumber");
   const phoneNumber = readField(formData, "phoneNumber");
@@ -54,7 +56,7 @@ export async function loginStudent(formData: FormData) {
   cookieStore.set("ems_session", createSessionToken(student.registrationNumber), {
     httpOnly: true,
     sameSite: "lax",
-    secure: false,
+    secure: useSecureCookies,
     path: "/",
     maxAge: 60 * 60 * 12,
   });
@@ -116,7 +118,7 @@ export async function loginJudge(formData: FormData) {
   cookieStore.set("ems_session", createJudgeSessionToken(judge.username), {
     httpOnly: true,
     sameSite: "lax",
-    secure: false,
+    secure: useSecureCookies,
     path: "/",
     maxAge: 60 * 60 * 12,
   });
